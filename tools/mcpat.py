@@ -254,6 +254,7 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
         if print_stack:
           energy, energy_scale = sniper_lib.scale_sci(float(value) * seconds)
           print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % (name, float(value), energy, energy_scale, 100 * float(value) / total))
+          print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % (name, float(value), energy, energy_scale, 100 * float(value) / total), file=powerstack_file)
         if name.startswith('core'):
           total_core += float(value)
         elif name in ('icache', 'dcache', 'l2', 'l3', 'nuca'):
@@ -264,10 +265,13 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
         print()
         energy, energy_scale = sniper_lib.scale_sci(float(total_core) * seconds)
         print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('core', float(total_core), energy, energy_scale, 100 * float(total_core) / total))
+        print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('core', float(total_core), energy, energy_scale, 100 * float(total_core) / total), file=powerstack_file)
         energy, energy_scale = sniper_lib.scale_sci(float(total_cache) * seconds)
         print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('cache', float(total_cache), energy, energy_scale, 100 * float(total_cache) / total))
+        print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('cache', float(total_cache), energy, energy_scale, 100 * float(total_cache) / total), file=powerstack_file)
         energy, energy_scale = sniper_lib.scale_sci(float(total) * seconds)
         print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('total', float(total), energy, energy_scale, 100 * float(total) / total))
+        print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('total', float(total), energy, energy_scale, 100 * float(total) / total), file=powerstack_file)
 
   powerstack_file.close()
 
