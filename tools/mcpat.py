@@ -269,7 +269,7 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
         energy, energy_scale = sniper_lib.scale_sci(float(total) * seconds)
         print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('total', float(total), energy, energy_scale, 100 * float(total) / total))
 
-  close(powerstack_file)
+  powerstack_file.close()
 
   if not no_graph:
     # Use Gnuplot to make a stacked bargraphs of these cpi-stacks
