@@ -219,6 +219,7 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
   plot_data = {}
   if powertype == 'area':
     if print_stack:
+      print('                         Area    Area %')
       print('                         Area    Area %', file=powerstack_file)
     for core, (res, total, other, scale) in results.items():
       plot_data[core] = {}
@@ -247,6 +248,7 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
   else:
     if print_stack:
       print('                     Power     Energy    Energy %')
+      print('                     Power     Energy    Energy %', file=powerstack_file)
     for core, (res, total, other, scale) in results.items():
       plot_data[core] = {}
       total_core = 0.; total_cache = 0.
@@ -263,6 +265,7 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
         plot_data[core][name] = float(value) * seconds
       if print_stack:
         print()
+        print('', file=powerstack_file)
         energy, energy_scale = sniper_lib.scale_sci(float(total_core) * seconds)
         print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('core', float(total_core), energy, energy_scale, 100 * float(total_core) / total))
         print('  %-12s    %6.2f W   %6.2f %sJ    %6.2f%%' % ('core', float(total_core), energy, energy_scale, 100 * float(total_core) / total), file=powerstack_file)
