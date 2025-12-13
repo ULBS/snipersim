@@ -205,6 +205,7 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
   }
   # Write back
   open(outputfile + '.py', 'w').write("power = " + pprint.pformat(power_dat))
+  powerstack_file = open(outputfile + 'stack.txt', 'w')
 
 
   # Build stack
@@ -218,13 +219,16 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
   plot_data = {}
   if powertype == 'area':
     if print_stack:
-      print('                         Area    Area %')
+      print('                         Area    Area %', file=powerstack_file)
     for core, (res, total, other, scale) in results.items():
       plot_data[core] = {}
       total_core = 0.; total_cache = 0.
       for name, value in res:
         if print_stack:
           print('  %-12s    %6.2f mm^2   %6.2f%%' % (name, float(value), 100 * float(value) / total))
+          print('  %-12s    %6.2f mm^2   %6.2f%%' % (name, float(value), 100 * float(value) / total))
+          print('  %-12s    %6.2f mm^2   %6.2f%%' % (name, float(value), 100 * float(value) / total), file=powerstack_file)
+          print('  %-12s    %6.2f mm^2   %6.2f%%' % (name, float(value), 100 * float(value) / total), file=powerstack_file)
         if name.startswith('core'):
           total_core += float(value)
         elif name in ('icache', 'dcache', 'l2', 'l3', 'nuca'):
@@ -236,6 +240,10 @@ def main(jobid, resultsdir, outputfile, powertype = 'dynamic', config = None, no
         print('  %-12s    %6.2f mm^2   %6.2f%%' % ('core', float(total_core), 100 * float(total_core) / total))
         print('  %-12s    %6.2f mm^2   %6.2f%%' % ('cache', float(total_cache), 100 * float(total_cache) / total))
         print('  %-12s    %6.2f mm^2   %6.2f%%' % ('total', float(total), 100 * float(total) / total))
+        print()
+        print('  %-12s    %6.2f mm^2   %6.2f%%' % ('core', float(total_core), 100 * float(total_core) / total), file=powerstack_file)
+        print('  %-12s    %6.2f mm^2   %6.2f%%' % ('cache', float(total_cache), 100 * float(total_cache) / total), file=powerstack_file)
+        print('  %-12s    %6.2f mm^2   %6.2f%%' % ('total', float(total), 100 * float(total) / total), file=powerstack_file)
   else:
     if print_stack:
       print('                     Power     Energy    Energy %')
